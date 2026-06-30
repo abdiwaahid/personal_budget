@@ -1,6 +1,7 @@
 import 'package:personal_budget/domain/entities/category.dart';
 import 'package:personal_budget/domain/entities/transaction.dart';
 import 'package:personal_budget/domain/entities/wallet_profile.dart';
+import 'package:personal_budget/domain/entities/bill_reminder.dart';
 
 abstract class TransactionRepository {
   Future<List<Transaction>> getTransactions({String? profileId});

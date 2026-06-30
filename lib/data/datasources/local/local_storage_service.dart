@@ -2,6 +2,7 @@ import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:personal_budget/core/constants/app_constants.dart';
 import 'package:personal_budget/data/models/database_schema.dart';
+import 'package:personal_budget/domain/entities/transaction.dart';
 import 'package:personal_budget/domain/entities/wallet_profile.dart';
 
 class LocalStorageService {
@@ -56,7 +57,7 @@ class LocalStorageService {
       isActive: false,
     );
 
-    await isar.writeAsync(() async {
+    await isar.writeTxn(() async {
       await isar.walletProfileEntities.add(defaultProfile);
       await isar.walletProfileEntities.add(businessProfile);
     });

@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed';
+import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
 import 'package:google_sign_in/google_sign_in.dart';
@@ -12,7 +12,7 @@ import 'package:personal_budget/data/models/database_schema.dart';
 import 'package:isar/isar.dart';
 
 class GoogleDriveBackupService {
-  static const String _backupFileName = '${AppConstants.backupFileName}.${AppConstants.backupFileExtension.replaceFirst('.', '')}';
+  static const String _backupFileName = '${AppConstants.backupFileName}.${AppConstants.backupFileExtension.replaceFirst(".", "")}';
 
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: [

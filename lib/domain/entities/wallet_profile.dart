@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:personal_budget/domain/entities/transaction.dart';
 
 class WalletProfile extends Equatable {
   final String id;

@@ -25,7 +25,7 @@ class TransactionLoaded extends TransactionState {
 
   List<Transaction> get recentTransactions => transactions.take(20).toList();
   
-  List<Transaction> get filteredByType(TransactionType type) {
+  List<Transaction> filteredByType(TransactionType type) {
     return transactions.where((t) => t.type == type).toList();
   }
 

@@ -64,5 +64,3 @@ class BillReminderEntity {
   @Index()
   late String profileId;
 }
-
-part 'database_schema.g.dart';

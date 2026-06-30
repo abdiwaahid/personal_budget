@@ -111,7 +111,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
   ) async {
     try {
       await _filterUseCase.repository.updateTransaction(event.transaction);
-      add(LoadTransactions(profileId: event.profileId));
+      add(LoadTransactions(profileId: event.transaction.profileId));
     } catch (e) {
       emit(TransactionError(e.toString()));
     }

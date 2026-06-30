@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:personal_budget/domain/entities/transaction.dart';
 import 'package:personal_budget/presentation/bloc/transaction_bloc.dart';
 
 class DashboardPage extends StatelessWidget {
