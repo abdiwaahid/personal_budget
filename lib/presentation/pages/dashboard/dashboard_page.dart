@@ -433,7 +433,6 @@ class _QuickAddSheet extends StatefulWidget {
 class _QuickAddSheetState extends State<_QuickAddSheet> {
   final _titleController = TextEditingController();
   final _amountController = TextEditingController();
-  String _selectedCategoryId = 'default';
   
   @override
   void dispose() {

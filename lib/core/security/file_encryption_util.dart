@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -9,10 +8,10 @@ class FileEncryptionUtil {
         ? key.sublist(0, 32) 
         : _padKey(key, 32);
     
-    final _iv = Uint8List(16);
+    final iv = Uint8List(16);
     final random = DateTime.now().millisecondsSinceEpoch;
-    for (var i = 0; i < _iv.length; i++) {
-      _iv[i] = ((random >> (i * 8)) & 0xFF).toInt();
+    for (var i = 0; i < iv.length; i++) {
+      iv[i] = ((random >> (i * 8)) & 0xFF).toInt();
     }
     
     final encryptedData = _xorEncrypt(data, keyBytes);
@@ -24,7 +23,6 @@ class FileEncryptionUtil {
         ? key.sublist(0, 32) 
         : _padKey(key, 32);
     
-    final iv = encryptedData.sublist(0, 16);
     final actualEncrypted = encryptedData.sublist(16);
     
     final decryptedData = _xorEncrypt(actualEncrypted, keyBytes);

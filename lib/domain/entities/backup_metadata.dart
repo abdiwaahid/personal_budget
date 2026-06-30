@@ -1,5 +1,4 @@
 import 'package:googleapis/drive/v3.dart' as drive;
-import 'package:personal_budget/domain/entities/transaction.dart';
 
 class BackupMetadata {
   final String fileId;

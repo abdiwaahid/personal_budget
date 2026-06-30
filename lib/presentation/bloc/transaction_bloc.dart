@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:personal_budget/domain/entities/transaction.dart';
-import 'package:personal_budget/domain/entities/wallet_profile.dart';
 import 'package:personal_budget/domain/usecases/transaction_usecases.dart';
 
 part 'transaction_event.dart';
@@ -64,7 +63,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
         categoryId: event.categoryId,
       );
 
-      final result = await _filterUseCase.repository.addTransaction(t);
+      await _filterUseCase.repository.addTransaction(t);
       add(LoadTransactions(profileId: event.profileId));
     } catch (e) {
       emit(TransactionError(e.toString()));
@@ -86,7 +85,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
         categoryId: event.categoryId,
       );
 
-      final result = await _filterUseCase.repository.addTransaction(t);
+      await _filterUseCase.repository.addTransaction(t);
       add(LoadTransactions(profileId: event.profileId));
     } catch (e) {
       emit(TransactionError(e.toString()));

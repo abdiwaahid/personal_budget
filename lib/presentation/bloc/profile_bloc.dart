@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:personal_budget/domain/entities/wallet_profile.dart';
 import 'package:personal_budget/domain/repositories/transaction_repository.dart';
+import 'package:personal_budget/domain/entities/transaction.dart';
 
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final ProfileRepository profileRepository;

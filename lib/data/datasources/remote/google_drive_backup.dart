@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:archive/archive.dart';
@@ -8,8 +7,6 @@ import 'package:http/http.dart' as http;
 import 'package:personal_budget/core/constants/app_constants.dart';
 import 'package:personal_budget/core/security/file_encryption_util.dart';
 import 'package:personal_budget/data/datasources/local/local_backup_data_source.dart';
-import 'package:personal_budget/data/models/database_schema.dart';
-import 'package:isar/isar.dart';
 
 class GoogleDriveBackupService {
   static const String _backupFileName = '${AppConstants.backupFileName}.${AppConstants.backupFileExtension.replaceFirst(".", "")}';
@@ -36,14 +33,14 @@ class GoogleDriveBackupService {
     _currentAccount = null;
   }
 
-  Future<String?> backupToDrive(Isar isar, Uint8List encryptionKey) async {
+  Future<String?> backupToDrive(Uint8List encryptionKey) async {
     try {
       if (_currentAccount == null) {
         final signedIn = await signIn();
         if (!signedIn) return null;
       }
 
-      final backupFile = await LocalBackupDataSource.exportDatabaseToFile(isar);
+      final backupFile = await LocalBackupDataSource.exportDatabaseToFile();
 
       final originalBytes = await backupFile.readAsBytes();
       final encryptedBytes = await FileEncryptionUtil.encryptBytes(originalBytes, encryptionKey);
@@ -100,7 +97,7 @@ class GoogleDriveBackupService {
     }
   }
 
-  Future<File?> restoreFromDrive(Isar isar, Uint8List encryptionKey) async {
+  Future<File?> restoreFromDrive(Uint8List encryptionKey) async {
     try {
       if (_currentAccount == null) {
         final signedIn = await signIn();
@@ -121,15 +118,14 @@ class GoogleDriveBackupService {
       }
 
       final fileId = existingFiles.files!.first.id!;
-      final media = await driveApi.files.get(fileId, downloadOptions: drive.DownloadOptions.fullStream) as drive.Media;
+      final media = await driveApi.files.get(fileId, downloadOptions: drive.DownloadOptions.fullMedia) as drive.Media;
 
       final bytesBuilder = BytesBuilder();
       await for (final chunk in media.stream) {
         bytesBuilder.add(chunk);
       }
-      final zipBytes = bytesBuilder.toBytes();
 
-      await LocalBackupDataSource.restoreDatabaseFromJson(isar, '');
+      await LocalBackupDataSource.restoreDatabaseFromJson('');
 
       return null;
     } catch (e) {

@@ -1,9 +1,6 @@
-import 'package:isar/isar.dart';
 import 'package:personal_budget/data/datasources/remote/google_drive_backup.dart';
-import 'package:personal_budget/data/models/database_schema.dart';
 import 'package:personal_budget/domain/entities/backup_metadata.dart';
 import 'package:personal_budget/domain/repositories/backup_repository.dart';
-import 'package:personal_budget/core/security/file_encryption_util.dart';
 
 class BackupRepositoryImpl implements BackupRepository {
   final GoogleDriveBackupService _backupService;
@@ -26,16 +23,16 @@ class BackupRepositoryImpl implements BackupRepository {
   }
 
   @override
-  Future<bool> backupToDrive(Isar isar) async {
+  Future<bool> backupToDrive() async {
     final key = await _getOrCreateBackupKey();
-    final result = await _backupService.backupToDrive(isar, key);
+    final result = await _backupService.backupToDrive(key);
     return result != null;
   }
 
   @override
-  Future<void> restoreFromDrive(Isar isar) async {
+  Future<void> restoreFromDrive() async {
     final key = await _getOrCreateBackupKey();
-    await _backupService.restoreFromDrive(isar, key);
+    await _backupService.restoreFromDrive(key);
   }
 
   @override
