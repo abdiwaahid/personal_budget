@@ -1,23 +1,60 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:personal_budget/presentation/theme/app_theme.dart';
 import 'package:personal_budget/presentation/pages/dashboard/dashboard_page.dart';
 import 'package:personal_budget/presentation/pages/transactions/transactions_page.dart';
 import 'package:personal_budget/presentation/pages/reports/reports_page.dart';
 import 'package:personal_budget/presentation/pages/settings/settings_page.dart';
+import 'package:personal_budget/presentation/bloc/transaction_bloc.dart';
+import 'package:personal_budget/presentation/bloc/profile_bloc.dart';
+import 'package:personal_budget/domain/usecases/transaction_usecases.dart';
+import 'package:personal_budget/domain/entities/transaction.dart';
+import 'package:personal_budget/data/datasources/local/local_storage_service.dart';
+import 'package:personal_budget/data/repositories/local_repositories.dart';
 
-void main() => runApp(const MainApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final localStorageService = LocalStorageService();
+  final isar = await localStorageService.initIsar();
+
+  final transactionRepo = TransactionRepositoryImpl(isar);
+  final profileRepo = ProfileRepositoryImpl(isar);
+  final categoryRepo = CategoryRepositoryImpl(isar);
+  final billRepo = BillReminderRepositoryImpl(isar);
+
+  final filterUseCase = FilteredTransactionsUseCase(transactionRepo);
+  final cashFlowUseCase = CashFlowUseCase(transactionRepo);
+
+  runApp(MainApp(
+    transactionBloc: TransactionBloc(filterUseCase, cashFlowUseCase),
+    profileBloc: ProfileBloc(profileRepo),
+  ));
+}
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  final TransactionBloc transactionBloc;
+  final ProfileBloc profileBloc;
+
+  const MainApp({
+    super.key,
+    required this.transactionBloc,
+    required this.profileBloc,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'BudgetFlow',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      home: const AppShell(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: transactionBloc),
+        BlocProvider.value(value: profileBloc),
+      ],
+      child: MaterialApp(
+        title: 'BudgetFlow',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        home: const AppShell(),
+      ),
     );
   }
 }
