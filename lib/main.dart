@@ -1,10 +1,11 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:personal_budget/presentation/theme/app_theme.dart';
 import 'package:personal_budget/presentation/pages/dashboard/dashboard_page.dart';
 import 'package:personal_budget/presentation/pages/transactions/transactions_page.dart';
 import 'package:personal_budget/presentation/pages/reports/reports_page.dart';
 import 'package:personal_budget/presentation/pages/settings/settings_page.dart';
+
+void main() => runApp(const MainApp());
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
